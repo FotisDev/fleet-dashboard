@@ -18,6 +18,12 @@ export const typeDefs = `#graphql
         lat: Float!
         lng: Float!
     }
+    type Site {
+        id: ID!
+        name: String!
+        city: String!
+        assets:[Asset!]!
+    }
     type Asset {
         id: ID!
         name: String!
@@ -27,9 +33,11 @@ export const typeDefs = `#graphql
         utilization: Float!
         location: Location!
         serialNumber: String
+        site: Site!
     }
     type Query {
         assets(state: AssetState, type: AssetType): [Asset!]!
         asset(id: ID!): Asset
+        sites:[Site!]!
     }
 `;

@@ -1,10 +1,27 @@
-export type AssetType = "EXCAVATOR" | "CRANE" | "LIFT" | "GENERATOR" | "BULLDOZER" | "DUMP_TRUCK";
+export type AssetType =
+  | "EXCAVATOR"
+  | "CRANE"
+  | "LIFT"
+  | "GENERATOR"
+  | "BULLDOZER"
+  | "DUMP_TRUCK";
 
-export type AssetState = "WORKING" | "IDLE" | "STOPPED" | "SERVICE_DUE" | "MAINTENANCE";
+export type AssetState =
+  | "WORKING"
+  | "IDLE"
+  | "STOPPED"
+  | "SERVICE_DUE"
+  | "MAINTENANCE";
 
 export type Location = {
   lat: number;
   lng: number;
+};
+
+export type Site = {
+  id: string;
+  name: string;
+  city: string;
 };
 
 export type Asset = {
@@ -16,9 +33,8 @@ export type Asset = {
   utilization: number;
   location: Location;
   serialNumber: string | null;
+  siteId: string;
 };
-
-
 
 export const assets: Asset[] = [
   // ── Εργοτάξιο Ελληνικού (Αθήνα) ──
@@ -31,6 +47,7 @@ export const assets: Asset[] = [
     utilization: 72.4,
     location: { lat: 37.8812, lng: 23.7302 },
     serialNumber: "CAT0320EKBJ01234",
+    siteId: "Site1",
   },
   {
     id: "2",
@@ -41,6 +58,7 @@ export const assets: Asset[] = [
     utilization: 64.3,
     location: { lat: 37.8835, lng: 23.7341 },
     serialNumber: "LIEB1350LTM07788",
+    siteId: "Site1",
   },
   {
     id: "3",
@@ -51,6 +69,7 @@ export const assets: Asset[] = [
     utilization: 18.5,
     location: { lat: 37.8798, lng: 23.7285 },
     serialNumber: "JLG860SJ0300172",
+    siteId: "Site1",
   },
 
   // ── Μετρό Θεσσαλονίκης ──
@@ -63,6 +82,7 @@ export const assets: Asset[] = [
     utilization: 85.6,
     location: { lat: 40.6326, lng: 22.9409 },
     serialNumber: "KMTPC210AB00321",
+    siteId: "Site2",
   },
   {
     id: "5",
@@ -71,8 +91,9 @@ export const assets: Asset[] = [
     state: "WORKING",
     operatingHours: 9120.7,
     utilization: 94.1,
-    location: { lat: 40.6340, lng: 22.9431 },
+    location: { lat: 40.634, lng: 22.9431 },
     serialNumber: "ACQAS150GEN4471",
+    siteId: "Site2",
   },
 
   // ── Λιμάνι Πάτρας ──
@@ -83,8 +104,9 @@ export const assets: Asset[] = [
     state: "STOPPED",
     operatingHours: 3210.8,
     utilization: 31.2,
-    location: { lat: 38.2380, lng: 21.7262 },
+    location: { lat: 38.238, lng: 21.7262 },
     serialNumber: "CATD6K202405678",
+    siteId: "Site3",
   },
   {
     id: "7",
@@ -95,6 +117,7 @@ export const assets: Asset[] = [
     utilization: 58.0,
     location: { lat: 38.2395, lng: 21.7281 },
     serialNumber: null, // παλιό μηχάνημα, ο σειριακός δεν καταγράφηκε
+    siteId: "Site3",
   },
 
   // ── Νέο αεροδρόμιο Καστελίου (Κρήτη) ──
@@ -107,6 +130,7 @@ export const assets: Asset[] = [
     utilization: 0,
     location: { lat: 35.1921, lng: 25.3267 },
     serialNumber: "VCE0A30G20240123",
+    siteId: "Site4",
   },
   {
     id: "9",
@@ -117,6 +141,29 @@ export const assets: Asset[] = [
     utilization: 77.9,
     location: { lat: 35.1945, lng: 25.3302 },
     serialNumber: "VCE0A30G20240311",
+    siteId: "Site4",
   },
 ];
 
+export const sites: Site[] = [
+  {
+    id: "Site1",
+    name: "Ellinikon Project",
+    city: "Athina",
+  },
+  {
+    id: "Site2",
+    name: "Thessaloniki Metro",
+    city: "Thessaloniki",
+  },
+  {
+    id: "Site3",
+    name: "Limani Patras",
+    city: "Patra",
+  },
+  {
+    id: "Site4",
+    name: "Aerodromio krhths kasteli",
+    city: "herakleion",
+  },
+];
