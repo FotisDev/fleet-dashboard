@@ -28,7 +28,8 @@ export const typeDefs = `#graphql
         location: Location!
         serialNumber: String
     }
-    type Query{
-        assets: [Asset!]!
+    type Query {
+        assets(state: AssetState, type: AssetType): [Asset!]!
+        asset(id: ID!): Asset
     }
 `;
