@@ -164,6 +164,6 @@ export const sites: Site[] = [
   {
     id: "Site4",
     name: "Aerodromio krhths kasteli",
-    city: "herakleion",
+    city: "Herakleion",
   },
 ];
