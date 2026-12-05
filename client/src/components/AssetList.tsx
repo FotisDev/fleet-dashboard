@@ -1,22 +1,10 @@
-import { gql, type TypedDocumentNode } from "@apollo/client";
-import { useQuery } from "@apollo/client/react";
 import { StateBadge } from "./StateBadge";
 import { formatEnum, formatUtilization } from "../utils/format";
+import { useQuery } from "@apollo/client/react";
+import { graphql } from "../gql";
 
-type GetAssetsData = {
-  assets: {
-    id: string;
-    name: string;
-    type: string;
-    state: string;
-    utilization: number;
-    site: {
-      name: string;
-    };
-  }[];
-};
-
-const GET_ASSETS: TypedDocumentNode<GetAssetsData> = gql`
+const GET_ASSETS = graphql(
+  `
   query GetAssets {
     assets {
       id
@@ -29,7 +17,8 @@ const GET_ASSETS: TypedDocumentNode<GetAssetsData> = gql`
       }
     }
   }
-`;
+`,
+);
 
 export function AssetList() {
   const { data, loading, error } = useQuery(GET_ASSETS);
