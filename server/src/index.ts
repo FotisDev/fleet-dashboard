@@ -6,7 +6,7 @@ import { resolvers } from "./resolvers.js";
 const server = new ApolloServer({typeDefs, resolvers});
 
 const { url } = await startStandaloneServer(server, {
-    listen: { port: 4001 },
+    listen: { port: 4000 },
 })
 
 console.log(`Server ready at ${url}`);

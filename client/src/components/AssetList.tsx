@@ -1,5 +1,7 @@
 import { gql, type TypedDocumentNode } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
+import { StateBadge } from "./StateBadge";
+import { formatEnum, formatUtilization } from "../utils/format";
 
 type GetAssetsData = {
   assets: {
@@ -53,9 +55,11 @@ export function AssetList() {
         {data.assets.map((asset) => (
           <tr key={asset.id}>
             <td>{asset.name}</td>
-            <td>{asset.state}</td>
-            <td>{asset.type}</td>
-            <td>{asset.utilization}</td>
+            <td>
+              <StateBadge state={asset.state} />
+            </td>
+            <td>{formatEnum(asset.type)}</td>
+            <td>{formatUtilization(asset.utilization)}</td>
             <td>{asset.site.name}</td>
           </tr>
         ))}
