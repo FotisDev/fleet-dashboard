@@ -1,10 +1,13 @@
+import { Route, Routes } from "react-router";
 import { AssetList } from "./components/AssetList";
 
 function App() {
   return (
     <>
       <h1>Fleet Dashboard</h1>
-      <AssetList />
+      <Routes>
+        <Route path="/" element={<AssetList />} />
+      </Routes>
     </>
   );
 }
