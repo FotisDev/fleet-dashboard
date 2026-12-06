@@ -1,58 +1,63 @@
-import { StateBadge } from "./StateBadge";
-import { formatEnum, formatUtilization } from "../utils/format";
-import { useQuery } from "@apollo/client/react";
-import { graphql } from "../gql";
+import { formatEnum } from "../utils/format";
 
-const GET_ASSETS = graphql(
-  `
-  query GetAssets {
-    assets {
-      id
-      name
-      type
-      state
-      utilization
-      site {
-        name
-      }
-    }
-  }
-`,
-);
+import { useState } from "react";
+import type { AssetState, AssetType } from "../gql/graphql";
+import { AssetTable } from "./AssetTable";
+
+const ASSET_STATES: AssetState[] = [
+  "IDLE",
+  "MAINTENANCE",
+  "SERVICE_DUE",
+  "STOPPED",
+  "WORKING",
+];
+
+const ASSET_TYPES: AssetType[] = [
+  "BULLDOZER",
+  "CRANE",
+  "DUMP_TRUCK",
+  "EXCAVATOR",
+  "GENERATOR",
+  "LIFT",
+];
 
 export function AssetList() {
-  const { data, loading, error } = useQuery(GET_ASSETS);
-
-  if (loading) return <p>Loading...</p>;
-
-  if (error) return <p>Error: {error.message}</p>;
-
-  if (!data) return null;
+  const [stateFilter, setStateFilter] = useState<AssetState | "">("");
+  const [typeFilter, setTypeFilter] = useState<AssetType | "">("");
 
   return (
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>State</th>
-          <th>Type</th>
-          <th>Utilization</th>
-          <th>Site</th>
-        </tr>
-      </thead>
-      <tbody>
-        {data.assets.map((asset) => (
-          <tr key={asset.id}>
-            <td>{asset.name}</td>
-            <td>
-              <StateBadge state={asset.state} />
-            </td>
-            <td>{formatEnum(asset.type)}</td>
-            <td>{formatUtilization(asset.utilization)}</td>
-            <td>{asset.site.name}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <>
+      <div className="filters">
+        <label>
+          State
+          <select
+            value={stateFilter}
+            onChange={(e) => setStateFilter(e.target.value as AssetState | "")}
+          >
+            <option value="">All States</option>
+            {ASSET_STATES.map((s) => (
+              <option key={s} value={s}>
+                {formatEnum(s)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Type
+          <select
+            value={typeFilter}
+            onChange={(e) => setTypeFilter(e.target.value as AssetType | "")}
+          >
+            <option value="">All Types</option>
+            {ASSET_TYPES.map((type) => (
+              <option key={type} value={type}>
+                {formatEnum(type)}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <AssetTable state={stateFilter} type={typeFilter} />
+    </>
   );
 }

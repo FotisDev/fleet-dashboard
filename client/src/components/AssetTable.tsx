@@ -1,0 +1,67 @@
+import { graphql } from "../gql";
+import { useQuery } from "@apollo/client/react";
+import { StateBadge } from "./StateBadge";
+import { formatEnum, formatUtilization } from "../utils/format";
+import type { AssetState, AssetType } from "../gql/graphql";
+
+type AssetTableProps = {
+  state: AssetState | "";
+  type: AssetType | "";
+};
+
+const GET_ASSETS = graphql(`
+  query GetAssets($state: AssetState, $type: AssetType) {
+    assets(state: $state, type: $type) {
+      id
+      name
+      type
+      state
+      utilization
+      site {
+        name
+      }
+    }
+  }
+`);
+
+export function AssetTable({ state, type }: AssetTableProps) {
+  const { data, loading, error } = useQuery(GET_ASSETS, {
+    variables: {
+      state: state || undefined,
+      type: type || undefined,
+    },
+  });
+
+  if (loading) return <p>Loading...</p>;
+
+  if (error) return <p>Error: {error.message}</p>;
+
+  if (!data) return null;
+
+  return (
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>State</th>
+          <th>Type</th>
+          <th>Utilization</th>
+          <th>Site</th>
+        </tr>
+      </thead>
+      <tbody>
+        {data.assets.map((asset) => (
+          <tr key={asset.id}>
+            <td>{asset.name}</td>
+            <td>
+              <StateBadge state={asset.state} />
+            </td>
+            <td>{formatEnum(asset.type)}</td>
+            <td>{formatUtilization(asset.utilization)}</td>
+            <td>{asset.site.name}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}

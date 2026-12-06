@@ -64,3 +64,28 @@ tbody tr:hover {
 .badge--stopped     { background: #fde8e8; color: #b42318; }
 .badge--service_due { background: #fff4d6; color: #a15c00; }
 .badge--maintenance { background: #efe8fd; color: #6941c6; } 
+
+.filters {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.filters label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted)
+}
+
+.filters select {
+    padding: 6px 10px;
+    border:1px solid var(--border);
+    border-radius: 6px;
+    background:var(--surface);
+    font: inherit;
+    font-size: 14px;
+    color: var(--text);
+}
