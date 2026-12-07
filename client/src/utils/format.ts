@@ -16,3 +16,8 @@ export function formatEnum(value: string): string {
 {/*4:*/}  const rest = spaced.slice(1);
 {/*5:*/}  return firstLetter + rest;
 }
+
+export function formatHours(hours: number){
+    const numberFormatted = Math.round(hours).toLocaleString();
+    return `${numberFormatted.toString()} h`;
+}

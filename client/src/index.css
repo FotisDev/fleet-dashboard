@@ -89,3 +89,35 @@ tbody tr:hover {
     font-size: 14px;
     color: var(--text);
 }
+
+.details {
+    display:grid;
+    grid-template-columns: max-content 1fr;
+    gap: 8px 24px;
+    background: var(--surface);
+    border: 1px solid (--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    max-width: 480px;
+}
+
+.details dt {
+    color: var(--muted);
+    font-size: 13px;
+}
+.details dd {
+    margin: 0;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.back-link:hover {
+  color: var(--text);
+  text-decoration: underline;
+}

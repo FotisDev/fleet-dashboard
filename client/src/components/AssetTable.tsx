@@ -3,6 +3,7 @@ import { useQuery } from "@apollo/client/react";
 import { StateBadge } from "./StateBadge";
 import { formatEnum, formatUtilization } from "../utils/format";
 import type { AssetState, AssetType } from "../gql/graphql";
+import { Link, useLocation } from "react-router";
 
 type AssetTableProps = {
   state: AssetState | "";
@@ -32,6 +33,8 @@ export function AssetTable({ state, type }: AssetTableProps) {
     },
   });
 
+  const location = useLocation();
+
   if (loading) return <p>Loading...</p>;
 
   if (error) return <p>Error: {error.message}</p>;
@@ -52,7 +55,14 @@ export function AssetTable({ state, type }: AssetTableProps) {
       <tbody>
         {data.assets.map((asset) => (
           <tr key={asset.id}>
-            <td>{asset.name}</td>
+            <td>
+              <Link
+                to={`/assets/${asset.id}`}
+                state={{ search: location.search }}
+              >
+                {asset.name}
+              </Link>
+            </td>
             <td>
               <StateBadge state={asset.state} />
             </td>
