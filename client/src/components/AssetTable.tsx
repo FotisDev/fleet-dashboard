@@ -41,6 +41,10 @@ export function AssetTable({ state, type }: AssetTableProps) {
 
   if (!data) return null;
 
+  if (data.assets.length === 0) {
+    return <p className="">No assets match these filters.</p>;
+  }
+
   return (
     <table>
       <thead>
