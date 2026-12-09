@@ -15,10 +15,12 @@ import type { TypedDocumentNode as DocumentNode } from '@graphql-typed-document-
  */
 type Documents = {
     "\n  query GetAsset($id: ID!) {\n    asset(id: $id) {\n      id\n      name\n      type\n      state\n      operatingHours\n      utilization\n      serialNumber\n      location {\n        lat\n        lng\n      }\n      site {\n        name\n        city\n      }\n    }\n  }\n": typeof types.GetAssetDocument,
+    "\n  mutation MarkServiced($id: ID!) {\n    markServiced(id: $id) {\n      id\n      state\n    }\n  }\n": typeof types.MarkServicedDocument,
     "\n  query GetAssets($state: AssetState, $type: AssetType) {\n    assets(state: $state, type: $type) {\n      id\n      name\n      type\n      state\n      utilization\n      site {\n        name\n      }\n    }\n  }\n": typeof types.GetAssetsDocument,
 };
 const documents: Documents = {
     "\n  query GetAsset($id: ID!) {\n    asset(id: $id) {\n      id\n      name\n      type\n      state\n      operatingHours\n      utilization\n      serialNumber\n      location {\n        lat\n        lng\n      }\n      site {\n        name\n        city\n      }\n    }\n  }\n": types.GetAssetDocument,
+    "\n  mutation MarkServiced($id: ID!) {\n    markServiced(id: $id) {\n      id\n      state\n    }\n  }\n": types.MarkServicedDocument,
     "\n  query GetAssets($state: AssetState, $type: AssetType) {\n    assets(state: $state, type: $type) {\n      id\n      name\n      type\n      state\n      utilization\n      site {\n        name\n      }\n    }\n  }\n": types.GetAssetsDocument,
 };
 
@@ -40,6 +42,10 @@ export function graphql(source: string): unknown;
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "\n  query GetAsset($id: ID!) {\n    asset(id: $id) {\n      id\n      name\n      type\n      state\n      operatingHours\n      utilization\n      serialNumber\n      location {\n        lat\n        lng\n      }\n      site {\n        name\n        city\n      }\n    }\n  }\n"): (typeof documents)["\n  query GetAsset($id: ID!) {\n    asset(id: $id) {\n      id\n      name\n      type\n      state\n      operatingHours\n      utilization\n      serialNumber\n      location {\n        lat\n        lng\n      }\n      site {\n        name\n        city\n      }\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation MarkServiced($id: ID!) {\n    markServiced(id: $id) {\n      id\n      state\n    }\n  }\n"): (typeof documents)["\n  mutation MarkServiced($id: ID!) {\n    markServiced(id: $id) {\n      id\n      state\n    }\n  }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

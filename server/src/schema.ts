@@ -40,4 +40,7 @@ export const typeDefs = `#graphql
         asset(id: ID!): Asset
         sites:[Site!]!
     }
+    type Mutation {
+        markServiced(id: ID!): Asset
+    }
 `;

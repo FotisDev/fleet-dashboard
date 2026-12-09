@@ -1,3 +1,4 @@
+import { GraphQLError } from "graphql";
 import {
   type Asset,
   assets,
@@ -39,6 +40,22 @@ export const resolvers = {
   Site: {
     assets: (parent: Site) => {
       return assets.filter((asset) => asset.siteId === parent.id);
+    },
+  },
+  Mutation: {
+    markServiced: (_: unknown, args: { id: string }) => {
+      const asset = assets.find((asset) => asset.id === args.id);
+      if (!asset) return null;
+      if (asset.state !== "SERVICE_DUE") {
+        throw new GraphQLError(
+          `Cannot mark as serviced: asset is ${asset.state}`,
+          {
+            extensions: { code: "BAD_USER_INPUT" },
+          },
+        );
+      }
+      asset.state = "WORKING";
+      return asset;
     },
   },
 };
